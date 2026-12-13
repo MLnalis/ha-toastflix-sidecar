@@ -1,0 +1,37 @@
+name: ToastFlix Sidecar
+version: "1.0.0"
+slug: toastflix_sidecar
+description: Server audio italiano (Dual Audio 4K/FHD) per ToastFlix su Stremio
+url: https://github.com/qwertyuiop8899/toastflix-sidecar
+arch:
+  - amd64
+startup: application
+boot: auto
+ports:
+  3107/tcp: 3169
+ports_description:
+  3107/tcp: Dashboard e API del Sidecar
+webui: "http://[HOST]:[PORT:3107]/"
+watchdog: "http://[HOST]:[PORT:3107]/health"
+options:
+  public_url: ""
+  enable_warp: false
+  warp_license_key: ""
+  audio_proxy: ""
+  fixed_token: ""
+  bootstrap_key: ""
+  session_ttl: 21600
+  offset_api_url: ""
+  offset_api_token: ""
+  cors_origins: "*"
+schema:
+  public_url: str?
+  enable_warp: bool
+  warp_license_key: password?
+  audio_proxy: str?
+  fixed_token: password?
+  bootstrap_key: password?
+  session_ttl: int(300,604800)
+  offset_api_url: str?
+  offset_api_token: password?
+  cors_origins: str

@@ -1,0 +1,33 @@
+configuration:
+  public_url:
+    name: Public URL (HTTPS)
+    description: HTTPS address the Sidecar is reachable at from the Internet. Paste the same value into the ToastFlix configurator.
+  enable_warp:
+    name: Enable Cloudflare WARP
+    description: Only needed if Source 2 reports filtered access. Usually NOT needed on a residential IP.
+  warp_license_key:
+    name: WARP+ license (optional)
+    description: Leave empty for free WARP.
+  audio_proxy:
+    name: Audio proxy (optional)
+    description: SOCKS5/HTTP proxy used for Source 2 only.
+  fixed_token:
+    name: Fixed token (optional)
+    description: If set, used as the only session token. Usually leave empty.
+  bootstrap_key:
+    name: Access key (recommended)
+    description: Key required to open a session (x-sidecar-bootstrap header). Set it if the Sidecar is exposed to the Internet.
+  session_ttl:
+    name: Session lifetime (seconds)
+    description: Default 21600 (6 hours). Minimum 300.
+  offset_api_url:
+    name: ToastFlix offset API URL (optional)
+    description: Sync acoustic offsets with the central ToastFlix database.
+  offset_api_token:
+    name: Offset API token (optional)
+    description: Token for the offset API.
+  cors_origins:
+    name: CORS origins
+    description: Comma-separated list. Default "*".
+network:
+  3107/tcp: Sidecar dashboard and API port (default host 3169)
